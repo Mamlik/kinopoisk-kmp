@@ -51,7 +51,9 @@ kotlin {
 
 // A missing key selects the local sample catalog. Never commit generated sources.
 val keyProvider = providers.gradleProperty("KINOPOISK_API_KEY")
-    .orElse(providers.environmentVariable("KINOPOISK_API_KEY")).orElse("")
+    .orElse(providers.environmentVariable("KINOPOISK_API_KEY"))
+    .orElse(providers.fileContents(rootProject.layout.projectDirectory.file("kinopoisk.key")).asText)
+    .orElse("")
 val configDir = layout.buildDirectory.dir("generated/kadr/commonMain")
 val generateApiConfig by tasks.registering {
     inputs.property("apiKey", keyProvider)
