@@ -1,0 +1,32 @@
+<resources>
+    <string name="brand">Кадр</string>
+    <string name="catalog">Фильмы</string>
+    <string name="favorites">Избранное</string>
+    <string name="popular">Популярное</string>
+    <string name="top">Топ 250</string>
+    <string name="search">Найти фильм</string>
+    <string name="clear">Очистить поиск</string>
+    <string name="empty">Ничего не найдено. Попробуйте другое название.</string>
+    <string name="empty_favorites">Здесь будут ваши фильмы</string>
+    <string name="empty_hint">Откройте фильм и нажмите на закладку, чтобы сохранить его без сети.</string>
+    <string name="offline">Доступно без сети</string>
+    <string name="details">О фильме</string>
+    <string name="synopsis">Сюжет</string>
+    <string name="no_description">Описания пока нет</string>
+    <string name="minutes">мин</string>
+    <string name="save">В избранное</string>
+    <string name="remove">Убрать из избранного</string>
+    <string name="back">Назад</string>
+    <string name="more">Показать ещё</string>
+    <string name="retry">Повторить</string>
+    <string name="connection">Не удалось загрузить данные. Проверьте соединение.</string>
+    <string name="access">Кинопоиск отклонил ключ API. Проверьте настройки сборки.</string>
+    <string name="limit">Лимит запросов Кинопоиска исчерпан. Попробуйте позже.</string>
+    <string name="storage">Не удалось открыть избранное на устройстве.</string>
+    <string name="preview">Доступны только данные из списка. Их можно сохранить.</string>
+    <string name="sample">Демо · Подключите ключ API Кинопоиска для загрузки каталога.</string>
+    <string name="language">Сменить язык</string>
+    <string name="results">Результаты поиска</string>
+    <string name="rating">Рейтинг</string>
+    <string name="loading">Загрузка</string>
+</resources>

@@ -1,0 +1,32 @@
+<resources>
+    <string name="brand">Kadr</string>
+    <string name="catalog">Movies</string>
+    <string name="favorites">Favorites</string>
+    <string name="popular">Popular</string>
+    <string name="top">Top 250</string>
+    <string name="search">Search for a film</string>
+    <string name="clear">Clear search</string>
+    <string name="empty">No films found. Try a different title.</string>
+    <string name="empty_favorites">Your favorites will appear here</string>
+    <string name="empty_hint">Open a film and tap the bookmark to keep it offline.</string>
+    <string name="offline">Available offline</string>
+    <string name="details">Film details</string>
+    <string name="synopsis">Synopsis</string>
+    <string name="no_description">No synopsis available</string>
+    <string name="minutes">min</string>
+    <string name="save">Add to favorites</string>
+    <string name="remove">Remove from favorites</string>
+    <string name="back">Back</string>
+    <string name="more">Show more</string>
+    <string name="retry">Try again</string>
+    <string name="connection">Could not load films. Check your connection.</string>
+    <string name="access">Kinopoisk rejected the API key. Check your build settings.</string>
+    <string name="limit">Kinopoisk request limit reached. Try later.</string>
+    <string name="storage">Could not access favorites on this device.</string>
+    <string name="preview">Only the information from the list is available. You can still save it.</string>
+    <string name="sample">Demo · Add a Kinopoisk API key to see the live catalog.</string>
+    <string name="language">Switch language</string>
+    <string name="results">Search results</string>
+    <string name="rating">Rating</string>
+    <string name="loading">Loading</string>
+</resources>
