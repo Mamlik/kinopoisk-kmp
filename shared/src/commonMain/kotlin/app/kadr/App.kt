@@ -40,9 +40,11 @@ private val routesSaver = listSaver<androidx.compose.runtime.snapshots.SnapshotS
     }.toMutableStateList() },
 )
 
-internal class Graph(favorites: Favorites) {
-    val demo = API_KEY.isBlank()
-    private val source = if (demo) SampleCatalog() else Kinopoisk(API_KEY)
+internal class Graph(
+    favorites: Favorites,
+    source: Catalog = if (API_KEY.isBlank()) SampleCatalog() else Kinopoisk(API_KEY),
+) {
+    val demo = source is SampleCatalog
     private val repository = DefaultMovieRepository(source, favorites)
     fun main() = MainViewModel(DiscoverMovies(repository))
     fun favorites() = FavoritesViewModel(GetFavorites(repository))

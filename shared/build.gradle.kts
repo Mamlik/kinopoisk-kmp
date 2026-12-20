@@ -42,6 +42,11 @@ kotlin {
             implementation(libs.resources)
             implementation(libs.viewmodel)
         }
+        jvmTest.dependencies {
+            implementation("org.jetbrains.compose.ui:ui-test-desktop:${libs.versions.compose.get()}")
+            implementation(compose.desktop.currentOs)
+            implementation(libs.coroutines.swing)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.coroutines.test)

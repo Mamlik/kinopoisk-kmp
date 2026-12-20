@@ -6,8 +6,7 @@ import java.io.File
 
 internal fun openDatabase(path: String) = Room.databaseBuilder<FavoriteDatabase>(name = path).open()
 
-fun createFavorites(): Favorites {
-    val directory = File(System.getProperty("user.home"), ".kadr")
+fun createFavorites(directory: File = File(System.getProperty("user.home"), ".kadr")): Favorites {
     directory.mkdirs()
     return RoomFavorites(openDatabase(File(directory, "favorites.db").absolutePath).favorites())
 }
