@@ -1,0 +1,2 @@
+*.kt linguist-language=Kotlin linguist-detectable
+*.kts linguist-language=Kotlin linguist-detectable
