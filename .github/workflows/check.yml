@@ -2,9 +2,6 @@ name: Build
 on: [push, workflow_dispatch]
 permissions:
   contents: read
-concurrency:
-  group: check-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -21,6 +18,24 @@ jobs:
           cmdline-tools-version: 17093898
       - run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
       - run: ./gradlew :desktopApp:assemble jvmTest :androidApp:assembleDebug --continue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kadr-demo
+          path: androidApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Run Android smoke test on a fresh emulator
+        timeout-minutes: 12
+        run: |
+          sdkmanager "emulator" "system-images;android-35;google_apis;x86_64"
+          echo no | avdmanager create avd -n kadr -k "system-images;android-35;google_apis;x86_64" -d pixel_6
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd kadr -no-window -gpu swiftshader_indirect -no-audio -no-snapshot -no-boot-anim > /tmp/avd.log 2>&1 &
+          trap 'tail -40 /tmp/avd.log; adb emu kill || true' EXIT
+          timeout 160 adb wait-for-device
+          until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done
+          adb shell input keyevent 82
+          adb install androidApp/build/outputs/apk/debug/*.apk
+          python3 scripts/android-smoke.py
   ios:
     runs-on: macos-26
     steps:
